@@ -1,7 +1,8 @@
 name: US H1 Trading Scanner
 on:
   schedule:
-    - cron: "33 14-21 * * 1-5"
+    # Tự động quét vào phút :02 mỗi giờ, 24/7 (tương đương 00:02, 01:02, ..., 23:02 giờ VN)
+    - cron: "2 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -16,4 +17,5 @@ jobs:
       - env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BINANCE_BASE_URL: ${{ secrets.BINANCE_BASE_URL }}
         run: python us_h1_scanner.py
