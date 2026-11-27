@@ -16,19 +16,17 @@ EVENT_NAME = os.getenv("GITHUB_EVENT_NAME", "workflow_dispatch")
 
 # Danh sách mã Futures trên Binance (TradFi/Cổ phiếu Mỹ + Kim loại + Crypto)
 BINANCE_WATCHLIST = [
-    "SOXLUSDT", "SOXSUSDT", "NVDAUSDT",
-    "SPCXUSDT", "KORUUSDT", "SNDKUSDT", "SNXXUSDT",
-    "XAUUSDT", "XAGUSDT",
-    "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT",
-]
+MIN_TRADFI_VOL_USDT = 20_000_000    # Nâng từ 5M lên 20M: chỉ lấy mã TradFi dòng tiền lớn
+MAX_TRADFI_SYMBOLS = 120
+MIN_CRYPTO_VOL_USDT = 100_000_000   # Nâng từ 30M lên 100M: chỉ lấy Top Crypto thanh khoản dày
+MAX_CRYPTO_SYMBOLS = 60
 
-# Nguồn dự phòng (tự dùng nếu IP Mỹ của GitHub bị Binance chặn lỗi 451)
-YFINANCE_FALLBACK = [
-    "SOXL", "SOXS", "NVDA", "SPY", "QQQ",
-    "AAPL", "TSLA", "MSFT", "META", "AMD",
-    "GC=F", "SI=F", "BTC-USD", "ETH-USD", "SOL-USD",
-]
-
+MIN_CONFLUENCE = 3                  # Nâng từ 2 lên 3: bắt buộc ít nhất 3/6 tiêu chí cùng chiều
+MAX_SIGNALS_PER_REPORT = 5          # Chỉ lấy tối đa Top 5 kèo chất nhất mỗi giờ
+ATR_SL_MULT = 1.5
+RR_TP1 = 1.5
+RR_TP2 = 3.0
+SEND_EMPTY_REPORT = False           # Tắt báo tự động lúc không có kèo
 MIN_CONFLUENCE = 2       # Số tiêu chí hợp lưu tối thiểu (2 hoặc 3)
 ATR_SL_MULT = 1.5        # Khoảng cách SL theo bội số ATR(14)
 RR_TP1 = 1.5             # Mục tiêu TP1 (1.5R)
