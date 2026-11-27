@@ -5,8 +5,8 @@ import pandas as pd
 import yfinance as yf
 
 # ================= CẤU HÌNH =================
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "6761562694")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "6761562694").strip()
 
 WATCHLIST = [
     "SPY", "QQQ", "DIA", "IWM",
